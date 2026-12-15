@@ -99,7 +99,7 @@ class ticket_form extends \moodleform {
                     continue;
                 }
             }
-            $categoryoptions[$category->get_id()] = $category->get_name();
+            $categoryoptions[$category->get_id()] = $category->get_display_name();
         }
 
         $mform->addElement("select", "categoryid", get_string("category", "local_helpdesk"), $categoryoptions);

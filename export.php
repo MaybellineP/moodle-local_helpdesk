@@ -99,7 +99,7 @@ $tickets = \local_helpdesk\local\ticket_query::filter(
 
 foreach ($tickets as $ticket) {
     try {
-        $category = $ticket->get_category() ? $ticket->get_category()->get_name() : "";
+        $category = $ticket->get_category() ? $ticket->get_category()->get_display_name() : "";
     } catch (Exception $e) {
         $category = "";
     }

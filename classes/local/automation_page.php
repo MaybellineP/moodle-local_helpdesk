@@ -25,6 +25,7 @@
 namespace local_helpdesk\local;
 
 use local_helpdesk\access;
+use local_helpdesk\model\category;
 use local_helpdesk\model\ticket;
 use moodle_url;
 
@@ -129,7 +130,7 @@ final class automation_page {
                 $rule->actiontype, "automationaction_");
             $data["categories"] = [];
             foreach ($DB->get_records("local_helpdesk_category", [], "name ASC", "id, name") as $category) {
-                $data["categories"][] = ["id" => $category->id, "name" => $category->name,
+                $data["categories"][] = ["id" => $category->id, "name" => category::format_name($category->name),
                     "selected" => (int)$category->id === (int)$rule->categoryid];
             }
         } else {

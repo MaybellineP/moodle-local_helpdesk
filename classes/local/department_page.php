@@ -24,6 +24,7 @@
 
 namespace local_helpdesk\local;
 
+use local_helpdesk\model\category;
 use moodle_url;
 
 /**
@@ -104,7 +105,7 @@ final class department_page {
             $association = $service->association($id);
             $category = $association["category"];
             $data["associating"] = true;
-            $data["categoryname"] = $category->name;
+            $data["categoryname"] = category::format_name($category->name);
             $data["expecteddepartment"] = (int)$category->departmentid;
             $data["expectedcount"] = $association["count"];
             $data["impact"] = get_string("departmentimpact", "local_helpdesk", $association["count"]);

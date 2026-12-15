@@ -115,7 +115,7 @@ if ($actionform == "add") {
         ]);
     $continuebutton = new \single_button($continueurl, get_string("delete"), "post", "danger");
     echo $OUTPUT->confirm(
-        get_string("confirmdeletecategory", "local_helpdesk", $category->get_name()),
+        get_string("confirmdeletecategory", "local_helpdesk", $category->get_display_name(true)),
         $continuebutton,
         $cancelurl);
 
@@ -136,7 +136,7 @@ if ($actionform == "add") {
     foreach ($categories as $category) {
         $templatecontext["categories"][] = [
             "id" => $category->get_id(),
-            "name" => $category->get_name(),
+            "name" => $category->get_display_name(),
             "description" => $category->get_description(),
             "departmentname" => $departmentnames[$category->get_id()]->name
                 ?? get_string("departmentnone", "local_helpdesk"),

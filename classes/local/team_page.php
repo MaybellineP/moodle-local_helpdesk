@@ -26,6 +26,7 @@ namespace local_helpdesk\local;
 
 use context_system;
 use local_helpdesk\form\team_candidate_selector;
+use local_helpdesk\model\category;
 use moodle_url;
 
 /**
@@ -192,7 +193,8 @@ final class team_page {
                 $data["categories"] = [];
                 foreach ($result["records"] as $category) {
                     $data["categories"][] = [
-                        "categoryid" => $category->id, "name" => $category->name, "linked" => (bool)$category->linkid,
+                        "categoryid" => $category->id, "name" => category::format_name($category->name),
+                        "linked" => (bool)$category->linkid,
                         "canlink" => $data["available"] && !$category->linkid,
                     ];
                 }

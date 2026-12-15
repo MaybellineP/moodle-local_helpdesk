@@ -181,6 +181,30 @@ class category {
     }
 
     /**
+     * Category name passed through the site filters (multilang etc.), for display.
+     *
+     * @param bool $escape Whether to HTML-escape; leave false when the value goes into {{ }} in mustache.
+     * @return string
+     */
+    public function get_display_name(bool $escape = false): string {
+        return self::format_name((string)$this->name, $escape);
+    }
+
+    /**
+     * Format a raw category name for display, so multilang tags show only the current language.
+     *
+     * @param string|null $name Raw category name as stored.
+     * @param bool $escape Whether to HTML-escape; leave false when the value goes into {{ }} in mustache.
+     * @return string
+     */
+    public static function format_name(?string $name, bool $escape = false): string {
+        if ($name === null || $name === "") {
+            return "";
+        }
+        return format_string($name, true, ["context" => context_system::instance(), "escape" => $escape]);
+    }
+
+    /**
      * Function get_description
      *
      * @return mixed

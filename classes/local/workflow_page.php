@@ -26,6 +26,7 @@ namespace local_helpdesk\local;
 
 use context;
 use local_helpdesk\access;
+use local_helpdesk\model\category;
 use local_helpdesk\model\ticket;
 use moodle_url;
 
@@ -109,7 +110,10 @@ final class workflow_page {
         $categories = [];
         foreach ($DB->get_records("local_helpdesk_category", [], "name, id", "id, name") as $candidate) {
             if (access::can_manage_category((int)$candidate->id, $context)) {
-                $categories[] = ["id" => $candidate->id, "name" => $candidate->name, "selected" => $candidate->id == $categoryid];
+                $categories[] = [
+                    "id" => $candidate->id, "name" => category::format_name($candidate->name),
+                    "selected" => $candidate->id == $categoryid,
+                ];
             }
         }
         $teams = $DB->get_records_sql("SELECT t.id, t.name
@@ -133,7 +137,7 @@ final class workflow_page {
             "categories" => $categories, "teams" => $teamoptions, "categoryid" => $categoryid,
             "teamid" => $teamid, "search" => $search, "noteam" => !$teamid,
             "departmentname" => $department ? $department->name : get_string("departmentnone", "local_helpdesk"),
-            "destinationcategory" => $category->name,
+            "destinationcategory" => category::format_name($category->name),
             "destinationteam" => $teamid ? $teams[$teamid]->name : get_string("workflowunassigned", "local_helpdesk"),
             "agents" => $this->agents($item, $context, $categoryid, $departmentid, $teamid, $search),
             "currentagent" => $current ? $this->name($current) : get_string("workflowunassigned", "local_helpdesk"),

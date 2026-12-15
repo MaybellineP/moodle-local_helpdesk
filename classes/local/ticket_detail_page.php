@@ -25,6 +25,7 @@
 namespace local_helpdesk\local;
 
 use local_helpdesk\access;
+use local_helpdesk\model\category;
 use local_helpdesk\model\ticket;
 use local_helpdesk\util\files;
 use moodle_url;
@@ -74,7 +75,7 @@ final class ticket_detail_page {
             "createdat" => userdate($item->get_createdat()), "updatedat" => userdate($item->get_updatedat()),
             "status" => $item->get_status(), "status_translated" => $item->get_status_translated(),
             "priority" => $item->get_priority(), "priority_translated" => $item->get_priority_translated(),
-            "category_translate" => $category ? $category->name : "",
+            "category_translate" => $category ? category::format_name($category->name) : "",
             "user_fullname" => !$item->get_userid() ? get_string("coresystem")
                 : ($active ? fullname($requester) : get_string("userdeleted")),
             "user_picture" => $active ? (new user_picture($requester))->get_url($PAGE)->out(true) : "",

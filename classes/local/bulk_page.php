@@ -25,6 +25,7 @@
 namespace local_helpdesk\local;
 
 use local_helpdesk\access;
+use local_helpdesk\model\category;
 use local_helpdesk\model\ticket;
 use moodle_url;
 
@@ -98,7 +99,7 @@ final class bulk_page {
             $context = access::ticket_context($item);
             foreach ($allcategories as $category) {
                 if (access::can_manage_category((int)$category->id, $context)) {
-                    $categories[$category->id] = ["id" => $category->id, "name" => $category->name];
+                    $categories[$category->id] = ["id" => $category->id, "name" => category::format_name($category->name)];
                     if (isset($alldepartments[$category->departmentid])) {
                         $department = $alldepartments[$category->departmentid];
                         $departments[$department->id] = ["id" => $department->id, "name" => $department->name];

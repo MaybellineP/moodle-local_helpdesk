@@ -26,6 +26,7 @@ namespace local_helpdesk\local;
 
 use context;
 use local_helpdesk\access;
+use local_helpdesk\model\category;
 use local_helpdesk\model\ticket;
 use moodle_url;
 use user_picture;
@@ -208,7 +209,7 @@ final class ticket_list_page {
                 if ($table === "user" && $record->deleted) {
                     continue;
                 }
-                $name = $table === "user" ? fullname($record) : ($record->fullname ?? $record->name);
+                $name = $table === "user" ? fullname($record) : category::format_name($record->fullname ?? $record->name);
                 $options[] = ["key" => $record->id, "label" => $name, "selected" => (int)$record->id === $filters[$key]];
             }
             usort($options, static fn($a, $b) => strnatcasecmp($a["label"], $b["label"]) ?: ($a["key"] <=> $b["key"]));
@@ -261,7 +262,7 @@ final class ticket_list_page {
                 "id" => $record->id, "idkey" => $record->idkey, "subject" => $record->subject,
                 "status" => $record->status, "status_translated" => ticket::status_translated($record->status),
                 "priority" => $record->priority, "priority_translated" => ticket::priority_translated($record->priority),
-                "category_translate" => $categories[$record->categoryid]->name ?? "",
+                "category_translate" => category::format_name($categories[$record->categoryid]->name ?? ""),
                 "departmentname" => $manage ? ($departments[$record->effectivedepartment]->name ?? "") : "",
                 "teamname" => $manage ? ($teams[$record->teamid]->name ?? "") : "",
                 "agentname" => $manage
