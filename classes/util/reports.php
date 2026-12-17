@@ -56,6 +56,7 @@ class reports {
             // Old BI versions cannot enforce a page-specific permission.
             return;
         }
+        self::ensure_capabilities();
 
         // Install reports pages.
         $pagefiles = glob("{$CFG->dirroot}/local/helpdesk/db/files/page-*.json");
@@ -82,10 +83,25 @@ class reports {
                 "SELECT p.id FROM {local_kopere_bi_page} p JOIN {local_kopere_bi_cat} c ON c.id = p.cat_id
                   WHERE c.refkey = :category AND p.refkey = :page",
                 ["category" => "local_helpdesk", "page" => "satisfaction_reports"])) {
+            self::ensure_capabilities();
             \local_kopere_bi\install\reports::from_file(
                 $CFG->dirroot . "/local/helpdesk/db/files/page-satisfaction_reports.json", true
             );
             self::protect_existing();
+        }
+    }
+
+    /**
+     * Register the plugin capabilities before BI pages that reference them are imported.
+     *
+     * Moodle only syncs db/access.php after install.php and upgrade.php have run, but BI validates
+     * the page capability on import, so new capabilities must exist before then.
+     *
+     * @return void
+     */
+    private static function ensure_capabilities(): void {
+        if (!get_capability_info("local/helpdesk:reportall")) {
+            update_capabilities("local_helpdesk");
         }
     }
 
